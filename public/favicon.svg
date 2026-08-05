@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#030712" />
+    </linearGradient>
+
+    <!-- Glowing Cyan/Blue Line Gradient -->
+    <linearGradient id="lineGradCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#c084fc" />
+    </linearGradient>
+
+    <!-- Neon Glow Filter -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="nodeGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Container Base with Smooth Rounded Corners -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="8"/>
+
+  <!-- Subtle Network Mesh Grid background pattern -->
+  <path d="M 128,0 V 512 M 256,0 V 512 M 384,0 V 512 M 0,128 H 512 M 0,256 H 512 M 0,384 H 512" 
+        stroke="#1e293b" stroke-width="2" stroke-dasharray="6,6" opacity="0.4" />
+
+  <!-- Secondary Connecting Edge Lines -->
+  <g stroke="#334155" stroke-width="4" opacity="0.6">
+    <line x1="128" y1="140" x2="384" y2="140" />
+    <line x1="384" y1="140" x2="410" y2="370" />
+    <line x1="100" y1="370" x2="128" y2="140" />
+    <line x1="256" y1="260" x2="410" y2="370" />
+  </g>
+
+  <!-- Primary Active Glowing Optimized Route (Dijkstra Shortest Path Highlight) -->
+  <g filter="url(#glow)">
+    <!-- Path 1: Source (Bottom Left) -> Router Hub (Center) -->
+    <path d="M 100 370 L 256 260" stroke="url(#lineGradCyan)" stroke-width="12" stroke-linecap="round" />
+    <!-- Path 2: Router Hub (Center) -> Core Switch (Top Center/Right) -->
+    <path d="M 256 260 L 384 140" stroke="url(#lineGradCyan)" stroke-width="12" stroke-linecap="round" />
+    <!-- Path 3: Router Hub (Center) -> Egress Node (Bottom Right) -->
+    <path d="M 256 260 L 256 390" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" stroke-dasharray="12,12" />
+  </g>
+
+  <!-- Network Topology Nodes -->
+  <!-- Inactive / Standard Nodes -->
+  <circle cx="128" cy="140" r="16" fill="#1e293b" stroke="#475569" stroke-width="5" />
+  <circle cx="410" cy="370" r="18" fill="#1e293b" stroke="#475569" stroke-width="5" />
+  <circle cx="256" cy="390" r="14" fill="#0f172a" stroke="#0284c7" stroke-width="4" />
+
+  <!-- Active Route Nodes with Neon Halo -->
+  <!-- Source Node -->
+  <g filter="url(#nodeGlow)">
+    <circle cx="100" cy="370" r="24" fill="#0369a1" stroke="#38bdf8" stroke-width="6" />
+    <circle cx="100" cy="370" r="8" fill="#f0f9ff" />
+  </g>
+
+  <!-- Core Optimization Node (Central Router) -->
+  <g filter="url(#nodeGlow)">
+    <polygon points="256,224 288,260 256,296 224,260" fill="#4c1d95" stroke="#c084fc" stroke-width="6" />
+    <circle cx="256" cy="260" r="6" fill="#ffffff" />
+  </g>
+
+  <!-- Target Endpoint Node -->
+  <g filter="url(#nodeGlow)">
+    <circle cx="384" cy="140" r="26" fill="#6d28d9" stroke="#a855f7" stroke-width="6" />
+    <circle cx="384" cy="140" r="10" fill="#f5f3ff" />
+  </g>
+</svg>
